@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAÍZ & HOGAR QRO | Muebles Artesanales y Diseño con IA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Audio de fondo (Coloca tu archivo .mp3 dentro de una carpeta 'audio' o en la raíz y ajusta el src) -->
+  <audio id="musica-fondo" loop>
+    <source src="musica-ambiental.mp3" type="audio/mpeg">
+    Tu navegador no soporta el elemento de audio.
+  </audio>
+
+  <!-- Barra de Navegación -->
+  <header class="navbar">
+    <div class="logo">RAÍZ <span>&</span> HOGAR <small>QRO</small></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#disenador-ia" class="link-ia">✨ Diseñador IA</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="nav-acciones">
+      <button id="btn-musica" class="btn-verde" onclick="alternarMusica()">🎵 Música: OFF</button>
+      <button id="btn-abrir-ofertas" class="btn-amarillo">Ver Ofertas</button>
+      <button id="btn-abrir-carrito" class="btn-carrito">🛒 Carrito (<span id="contador-carrito">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- Sección Principal (Hero) -->
+  <section id="inicio" class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('images/mueble2.jpg'); background-size: cover; background-position: center;">
+    <div class="hero-contenido">
+      <span class="etiqueta-hero">Hecho en Querétaro • Diseño Inteligente 2026</span>
+      <h1>Carpintería queretana diseñada a tu medida con IA</h1>
+      <p>Visualiza cómo lucirían nuestros muebles de mezquite, nogal y pino en tu sala o recámara antes de pedirlos.</p>
+      <div class="hero-botones">
+        <a href="#disenador-ia" class="btn-amarillo">✨ Diseñar mi Espacio con IA</a>
+        <a href="#catalogo" class="btn-verde">Explorar Catálogo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVA SECCIÓN: DISEÑADOR DE SALA Y RECÁMARA CON IA -->
+  <section id="disenador-ia" class="seccion-ia">
+    <div class="titulo-seccion">
+      <span class="etiqueta-verde">Asistente de Interiorismo Queretano</span>
+      <h2>✨ Diseña tu Sala o Recámara con IA</h2>
+      <p>Sube una foto de tu habitación o elige un ambiente base y deja que nuestra IA combine nuestros muebles artesanales.</p>
+    </div>
+
+    <div class="ia-contenedor">
+      <!-- Panel de Configuración -->
+      <div class="ia-controles">
+        <h3>1. Configura tu Espacio</h3>
+
+        <label for="ia-habitacion">Tipo de Habitación:</label>
+        <select id="ia-habitacion">
+          <option value="sala">Sala / Estancia</option>
+          <option value="recamara">Recámara Principal</option>
+          <option value="comedor">Comedor</option>
+        </select>
+
+        <label for="ia-estilo">Estilo Arquitectónico:</label>
+        <select id="ia-estilo">
+          <option value="hacienda">Hacienda Queretana Contemporánea</option>
+          <option value="sierra">Sierra Gorda Orgánico (Verde y Madera)</option>
+          <option value="juriquilla">Minimalista Juriquilla (Beige y Mostaza)</option>
+        </select>
+
+        <label for="ia-madera">Madera Artesanal Preferida:</label>
+        <select id="ia-madera">
+          <option value="Mezquite Curado (Tequisquiapan)">Mezquite Curado (Tequisquiapan)</option>
+          <option value="Nogal Sólido (Ezequiel Montes)">Nogal Sólido (Ezequiel Montes)</option>
+          <option value="Pino Estufado (San Juan del Río)">Pino Estufado (San Juan del Río)</option>
+        </select>
+
+        <label for="ia-foto">2. Sube una foto de tu habitación (opcional):</label>
+        <input type="file" id="ia-foto" accept="image/*" class="input-archivo">
+
+        <label for="ia-prompt">3. Detalles adicionales para la IA:</label>
+        <textarea id="ia-prompt" rows="3" placeholder="Ej. Tengo buena luz natural, paredes beige y busco un ambiente cálido para familia..."></textarea>
+
+        <button id="btn-generar-ia" class="btn-verde ancho-total">✨ Generar Propuesta con IA</button>
+      </div>
+
+      <!-- Panel de Resultado Visual -->
+      <div class="ia-resultado">
+        <div id="ia-estado-carga" class="ia-cargando" style="display: none;">
+          <div class="spinner"></div>
+          <p>Analizando iluminación, proporciones y seleccionando muebles de talleres en Querétaro...</p>
+        </div>
+
+        <div id="ia-vista-previa" class="ia-preview-box">
+          <div class="ia-imagen-wrapper">
+            <span id="ia-badge-estilo" class="badge-amarillo">Vista Previa IA • Sala</span>
+            <!-- Imagen de vista previa usando tu foto mueble2.jpg -->
+            <img id="ia-imagen-render" src="images/mueble2.jpg" alt="Diseño generado por IA">
+            <div id="ia-overlay-paleta" class="ia-paleta-flotante">
+              <span class="muestra-color" style="background:#F6F1E7" title="Beige Arena"></span>
+              <span class="muestra-color" style="background:#4A3525" title="Café Mezquite"></span>
+              <span class="muestra-color" style="background:#4E6B48" title="Verde Sierra"></span>
+              <span class="muestra-color" style="background:#E5A93B" title="Amarillo Mostaza"></span>
+            </div>
+          </div>
+
+          <div class="ia-detalles-propuesta">
+            <h3 id="ia-titulo-propuesta">Propuesta: Estancia Cálida Hacienda Queretana</h3>
+            <p id="ia-descripcion-propuesta">Combinación equilibrada con sofá tapizado en tonos tierra, mesa central de madera sólida y acentos textiles tejidos a mano en Tequisquiapan.</p>
+            
+            <div class="ia-muebles-sugeridos">
+              <h4>Muebles incluidos en este diseño:</h4>
+              <ul id="ia-lista-piezas">
+                <li>• Sala Completa Hacienda (3 piezas) — $18,800 MXN</li>
+                <li>• Mesa de Centro Bernal (Nogal) — $4,250 MXN</li>
+                <li>• Credenza Tequisquiapan — $6,490 MXN</li>
+              </ul>
+            </div>
+
+            <div class="ia-acciones-finales">
+              <div>
+                <small>Inversión total del set:</small>
+                <strong id="ia-precio-set" class="precio">$29,540 MXN</strong>
+              </div>
+              <button id="btn-agregar-set-ia" class="btn-amarillo" onclick="agregarAlCarrito('Set Diseño IA Hacienda', 29540)">Agregar Diseño al Carrito</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Productos Destacados -->
+  <section id="catalogo" class="catalogo">
+    <div class="titulo-seccion">
+      <h2>Catálogo Artesanal Queretano</h2>
+      <p>Piezas individuales fabricadas a mano por maestros ebanistas del Bajío.</p>
+    </div>
+
+    <div class="grid-productos">
+      <!-- Producto 1: mueble1.jpg (Credenza / Bufetero) -->
+      <article class="tarjeta-producto">
+        <div class="imagen-contenedor">
+          <span class="badge-amarillo">Más Vendido</span>
+          <img src="images/mueble1.jpg" alt="Credenza Tequisquiapan">
+        </div>
+        <div class="info-producto">
+          <span class="categoria">Taller Tequisquiapan</span>
+          <h3>Credenza Tequisquiapan</h3>
+          <p class="descripcion">Madera de pino estufado con acabado artesanal blanco antiguo y cubierta de nogal.</p>
+          <div class="precio-fila">
+            <span class="precio">$6,490 MXN</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Credenza Tequisquiapan', 6490)">Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 2: mueble2.jpg (Sala completa) -->
+      <article class="tarjeta-producto">
+        <div class="imagen-contenedor">
+          <img src="images/mueble2.jpg" alt="Sala Hacienda Queretana">
+        </div>
+        <div class="info-producto">
+          <span class="categoria">Taller San Juan del Río</span>
+          <h3>Sala Hacienda Queretana</h3>
+          <p class="descripcion">Juego de sala de 3 piezas en lino color arena con estructura de mezquite curado.</p>
+          <div class="precio-fila">
+            <span class="precio">$18,800 MXN</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Sala Hacienda Queretana', 18800)">Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 3: mueble3.jpg (Comedor) -->
+      <article class="tarjeta-producto">
+        <div class="imagen-contenedor">
+          <span class="badge-verde">Edición Local</span>
+          <img src="images/mueble3.jpg" alt="Comedor Bernal 6 Sillas">
+        </div>
+        <div class="info-producto">
+          <span class="categoria">Taller Ezequiel Montes</span>
+          <h3>Comedor Bernal (6 Sillas)</h3>
+          <p class="descripcion">Mesa sólida de nogal con veta natural y sillas tapizadas de estilo clásico queretano.</p>
+          <div class="precio-fila">
+            <span class="precio">$21,500 MXN</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Comedor Bernal', 21500)">Agregar</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Producto 4: mueble4.jpg (Recámara) -->
+      <article class="tarjeta-producto">
+        <div class="imagen-contenedor">
+          <img src="images/mueble4.jpg" alt="Recámara Peña de Bernal">
+        </div>
+        <div class="info-producto">
+          <span class="categoria">Taller Colón</span>
+          <h3>Recámara Peña King Size</h3>
+          <p class="descripcion">Cabecera tallada a mano con dos burós a juego en madera sólida y acabado cálido.</p>
+          <div class="precio-fila">
+            <span class="precio">$16,900 MXN</span>
+            <button class="btn-agregar" onclick="agregarAlCarrito('Recámara Peña King Size', 16900)">Agregar</button>
+          </div>
+        </div>
+      </article>
+
